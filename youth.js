@@ -92,7 +92,7 @@ function newKid(o){
   {p:'acad',c:el,t:`${clubName(s,el)} academy`,h:'The best coaching in the country. Four sessions a week, and they let most kids go',tag:'Elite academy'},
   {p:'acad',c:R()<.5?mid:small,t:'',h:'Good coaching, a friendlier place, less pressure',tag:'Local academy'},
   {p:'sun',c:s.boy,t:s.boyName,h:'Mud, mates and half-time oranges. Nobody can release you. Nobody is watching either',tag:'Sunday league'}]};
- s.view.o[1].t=`${clubName(s,s.view.o[1].c)} academy`;s.view.ev=fix(s,drawKid(s,1));return s}
+ s.view.o[1].t=`${clubName(s,s.view.o[1].c)} academy`;s.view.ev=[];return s}
 function kJoin(s,p,c){s.path=p;s.club=c;s.mgr=50;if(p==='acad'){s.fan=45;s.fl.wasac=1}else{s.fan=65;s.mor=clamp(s.mor+8,0,100)}}
 function kMile(s){
  const good=(s.sq||0)>=1.12||s.boot;let k=null;
