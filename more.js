@@ -7,7 +7,7 @@ const statName=(s,k)=>k==='M'||k==='men'?'Mind':k==='tec'?'Skill':k==='phy'?'Bod
 const lvlOf=s=>s.kid?kexp(s.age)+1:s.ovr*.6+Math.max(48,clubStr(s,s.club)-1)*.4;
 const statOdds=(s,k,d=0)=>clamp(.55+(statVal(s,k)-lvlOf(s))/(s.kid?26:48)-d+(s.mor-55)/500,.12,.94);
 const mkOpt=x=>typeof x[2]==='object'?{t:x[0],h:x[1],fx:x[2],r:x[3]}:{t:x[0],h:x[1],stat:x[2],odds:s=>statOdds(s,x[2],x[3]),win:{r:x[4],fx:x[5]},lose:{r:x[6],fx:x[7]}};
-const pOf=(s,o)=>!o.odds?null:clamp(o.odds(s)+(o.odds.length?0:clamp((s.men-lvlOf(s))/140,-.15,.15)),.05,.95);
+const pOf=(s,o)=>!o.odds?null:clamp(o.odds(s)+(o.odds.length?0:clamp((s.men-lvlOf(s))/140,-.15,.15))-.07,.05,.95);
 const MORE={
 spurt:[['Sprint work, every single day','Turn the legs into pace','P',.05,'You are the fastest in the building by April.',{phy:3,tec:1,mor:4},'Two hamstring scares and no faster.',{fit:-14}],['Learn to use your arms and shield it','A grown-up trick','H',0,'Nobody can get round you now.',{phy:2,men:2},'You give away a lot of fouls.',{mgr:-3,men:1}]],
 college:[['Switch to an online course','Flexible, if you are disciplined','M',.05,'You finish it on away trips.',{men:3,tec:1,fl:'studied'},'You never open module two.',{men:-1,tec:1}],['Ask the club to move the sessions','Bold, at your age','M',.15,'They move them for all the scholars. You are popular.',{mgr:4,fan:4,men:3,fl:'studied'},'"No." That is the whole conversation.',{mgr:-6}]],

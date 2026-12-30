@@ -36,7 +36,7 @@ function playPro(s){const v=s.view,p=v.pick;s.feed=[];s.season++;s.inj=0;s.bonus
  s.kick=0;agentCall(s);simSeason(s);const l=s.last;if(s.app&&l.apps){const m=Math.round(s.app*l.apps*.6);s.money+=m;l.pay+=m}
  if(l.up)news(s,`${clubName(s,l.club)} are promoted.`,true,'May');if(l.down)news(s,`${clubName(s,l.club)} are relegated.`,false,'May');if(l.caps&&s.caps===l.caps)news(s,`You win your first cap for ${s.nat}.`,true);
  if(s.natRun){const n=s.natRun;playNat(s);if(s.view.k==='mom')autoMoment(s);else news(s,s.view.r,s.view.ok,'June');l.nat=n.cup}
- s.view={k:'run',mo:months(s,l.apps,l.g,l.a,l.pos,l.n),next:{k:'sum'},c:l.club}}
+ s.view={k:'run',mo:l.apps||!l.yg?months(s,l.apps,l.g,l.a,l.pos,l.n):months(s,l.yg.m,l.yg.g,l.yg.a,l.pos,l.n),next:{k:'sum'},c:l.club}}
 function raise(s,v){s.won=R()<raiseP(s);if(s.won){s.wage=Math.round(Math.max(v.renew.w,s.wage)*1.45);s.years=v.renew.y;s.mgr-=3;s.note='They blinked. You are now one of the best-paid players at the club.'}else{s.mgr=clamp(s.mgr-14,0,100);s.fan=clamp(s.fan-12,0,100);if(s.years<=0){s.years=1;s.wage=Math.round(v.renew.w*.85)}s.note='Your wage demands leaked. The fans did not enjoy reading them.'}}
 function playKid(s){if(!s.ky)s.ky={tec:s.tec,phy:s.phy,men:s.men,pot:s.pot,ab:{...s.ab}};const v=s.view,p=v.pick;s.feed=[];s.bonusG=0;
  if(v.start){const o=v.o[+p.club.split(':')[1]];kJoin(s,o.p,o.c);s.log.push({a:6,t:o.p==='acad'?`Joined the ${o.t} at six`:`Started out at ${s.boyName}`,c:o.tag,big:1})}

@@ -1,7 +1,7 @@
 // Reasons to move. Every club shows the games you should get and how much you should improve there.
 const seasonGames=(s,c)=>(inLg(s,s.lg[c]).length-1)*2;
 const youngShare=(s,o)=>{const x=shareAt(s,o.c,o.c===s.club?s.mgr:50),cap=s.age<=16?.55:s.age===17?.75:.93;return o.yp==='mins'||o.perk==='first'?Math.min(cap,x+.18):x};
-function outlook(s,o){const sh=youngShare(s,o),g=Math.round(sh*seasonGames(s,o.c)),r=s.age<30?growAmt(s,o.c,sh):0,out=[];out.push([sh>.6?'up':sh>.3?'mid':'dn',g<7?'Only a few games':`About ${g} games`]);
+function outlook(s,o){const sh=youngShare(s,o),g=Math.round(sh*seasonGames(s,o.c)),r=s.age<30?growAmt(s,o.c,sh):0,out=[];const yl=s.age<=21&&o.yp!=='mins'&&o.perk!=='first'?(o.c===s.club&&!s.view?.first?lvNow(s):lvAt(s,o.c)):9;out.push(yl<=1?['mid',`${yl?'Under-21s':'Under-18s'} football`]:[sh>.6?'up':sh>.3?'mid':'dn',g<7?'Only a few games':`About ${g} games`]);
  if(s.age<30)out.push([r>=2.5?'up':r>=1.2?'mid':'dn',r<.5?'Little growth':`+${r<1?1:Math.round(r)} overall`]);return out}
 const YPK={mins:'Guaranteed starts this season',dev:'Their best coach, just for your',step:'Bigger clubs can buy you cheaply next summer',host:'A flat, a host family and a car to training',nat:'Your national coach watches them every week',app:'A bonus every time you play'};
 const ypText=(s,o)=>o.yp==='dev'?`${YPK.dev} ${attrs(s)[SI[o.yk]][0]} (+${atVal(s,o.yk,3)})`:o.yp==='app'?`${money(o.ya)} every time you play`:YPK[o.yp];

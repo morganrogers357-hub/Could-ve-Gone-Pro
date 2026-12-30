@@ -19,7 +19,7 @@ function wageFor(s,club){const o=s.ovr;let i=0;while(i<WG.length-2&&o>WG[i+1][0]
  if(has(s,'wonder'))w*=s.age<17?.6:s.age<18?2:s.age<21?2.3:1.5;else if(s.age<20)w*=s.age<17?.09:s.age<18?.2:s.age<19?.45:.75;if(s.fl.ag_shark)w*=1.25;if(has(s,'merc'))w*=1.25;if(s.fl.ag_fam)w*=.95;return Math.max(60,+(w*rnd(.92,1.08)).toPrecision(2))}
 const valueOf=s=>{const v=Math.pow(1.2,s.ovr-50)*95e3*clamp((35-s.age)/9,.06,1.35)*(s.age<20?.7:1);return +v.toPrecision(2)};
 function shareAt(s,club,mgr=s.mgr){const d=s.ovr-drag(s)*.7-clubStr(s,club)+(s.age<=20?1.5:0)+(has(s,'wonder')?(s.age<=19?11:5):0);const pm=s.mins&&s.mins.c===club&&s.mins.y===s.season?.2:0,pf=(s.fl.pfirst?.15:0)+pm,cap=s.age<=16?.35+pf:s.age===17?.55+pf:s.age===18?.75:s.age>=36&&s.pos!=='GK'?.6:s.age>=33&&s.pos!=='GK'?.78:.93;return Math.min(cap*(clubLg(s,club)==='L0'?1.4:1),clamp(.6+d*.05+(mgr-50)*.004+pm,.02,.93))}
-const roleAt=(s,club)=>{const x=shareAt(s,club,50);const d=s.ovr-clubStr(s,club);return s.age<=18?(x>.5?'First-team regular':x>.28?'Rotation':x>.12?'Bench and youth team':'Youth team'):d>4?'Star player':x>.6?'Regular starter':x>.38?'Fight for a place':x>.2?'Squad player':'Prospect'};
+let roleAt=(s,club)=>{const x=shareAt(s,club,50);const d=s.ovr-clubStr(s,club);return s.age<=18?(x>.5?'First-team regular':x>.28?'Rotation':x>.12?'Bench and youth team':'Youth team'):d>4?'Star player':x>.6?'Regular starter':x>.38?'Fight for a place':x>.2?'Squad player':'Prospect'};
 const planAt=(s,club)=>{const x=shareAt(s,club,50),st=clubStr(s,club);if(s.age<=18&&st>=75)return'Elite academy. Best coaching, few first-team minutes';if(s.age<=18)return x>.28?'Real first-team minutes, carefully managed':'Youth football now, first team when ready';return x>.82?'Build the team around you':x>.6?'First-team football from the start':x>.38?'Earn your shirt week by week':s.age<=21?'Develop you, then a loan':'Depth, and a chance if someone gets hurt'};
 
 // everyone can reach 75; very few are born near 99
@@ -27,7 +27,7 @@ const newPot=b=>clamp(75+Math.abs(gauss())*6.2+Math.max(0,b)*.8,75,99);
 // Potential moves with form: play well and the ceiling lifts, sit on the bench when young and it slips.
 function movePot(s,d){if(d>0)d*=clamp((100-s.pot)/13,.15,1);const a=Math.round(s.pot);s.pot=clamp(Math.max(s.pot+d,s.ovr),75,99);return Math.round(s.pot)-a}
 function growPot(s,apps,rat,sh,aw,tr){const a=s.age,f=a<24?1:a<28?.75:a<32?.45:0;if(!f)return;let d=0;
- if(apps>9){d=clamp((rat-7.02)*2.4,-1.1,1.7)*Math.min(1,apps/25)+aw*.4+tr*.15;if(rat>7&&s.pot-s.ovr<=3)d+=.9}else if(a>=19&&a<25&&s.inj<.4)d=-.8;
+ if(apps>9){d=clamp((rat-7.08)*2.4,-1.1,1.7)*Math.min(1,apps/25)+aw*.4+tr*.15;if(rat>7&&s.pot-s.ovr<=3)d+=.9}else if(a>=19&&a<25&&s.inj<.4)d=-.8;
  const c=movePot(s,d*f);if(c>=2)news(s,`You are outgrowing what the scouts predicted. Potential is now ${Math.round(s.pot)}.`,true,'May')}
 function newCareer(o){
  const s={v:1,name:o.name,nat:o.nat,pos:o.pos,look:o.look,boyName:o.boy,kit:o.kit||['#0f6e6e','#f6f5f1','D'],home:NATIONS[o.nat][1],age:16,year:2026,season:0,
@@ -55,7 +55,7 @@ function join(s,o,how){
 
 function eligible(s,e){return!e.e&&s.age>=e.a[0]&&s.age<=e.a[1]&&(!e.only||e.only.includes(s.pos))&&(!e.not||!e.not.includes(s.pos))&&(e.rep?(s.seen[e.id]||-9)<s.season-5:!s.seen[e.id])&&(!e.when||e.when(s))}
 const abOf=(s,k)=>(s.ab||{})[k]||0;
-const injRisk=s=>clamp((.13-(s.pos==='GK'?0:abOf(s,'H')*.004)+(70-s.fit)/220+Math.max(0,s.age-29)*.012+drag(s)*.02)*(has(s,'glass')?1.7:1)*(has(s,'iron')?.5:1)*(s.own.includes('lab')?.7:1)*(s.own.includes('physio')?.85:1)*(s.fl.fixed?.75:1),.03,.7);
+const injRisk=s=>clamp((.17-(s.pos==='GK'?0:abOf(s,'H')*.004)+(70-s.fit)/220+Math.max(0,s.age-29)*.012+drag(s)*.02)*(has(s,'glass')?1.7:1)*(has(s,'iron')?.5:1)*(s.own.includes('lab')?.7:1)*(s.own.includes('physio')?.85:1)*(s.fl.fixed?.75:1),.03,.7);
 function getEvent(s,v){if(v.id==='_yt')return ytEvent(s,v);
  if(v.id==='_inj'){const w=v.w||Math.round(v.sev*42),acl=w>30;return{id:'_inj',t:v.n||'You hear a pop',x:acl?'You knew before you hit the ground. It is the injury every player dreads: surgery, crutches, and most of a year alone in a gym.':`The scan is back: around ${w} week${w>1?'s':''} out. The manager wants to know if you can do it in less.`,o:[
   {t:'Do the full recovery',h:'Miss the games, heal properly',fx:{inj:v.sev,fit:10,mor:acl?-14:-4,...(acl?{phy:-3,men:2}:{})},r:'Boring, lonely, correct.'},
@@ -111,7 +111,7 @@ function simSeason(s){
  s.moms=q.slice(0,1);nextMoment(s)}
 function pickOpp(s,lv,c,conf){const a=s.lg.map((l,i)=>i).filter(i=>i!==s.club&&(c?lgInfo(s,s.lg[i]).c===c:lgInfo(s,s.lg[i]).conf===conf)).sort((a,b)=>Math.abs(s.st[a]-lv)-Math.abs(s.st[b]-lv));return pick(a.slice(0,5))}
 const momSet=v=>(v.m.kid?KMOM:MOM)[v.g][v.i];
-function momOdds(s,o,m){const lvl=m.kid?kexp(s.age)+3+(m.k==='trial'?2:m.k==='review'?(lgInfo(s,s.lg[s.club]).tier===1?2:-2):0):m.nat?82:clubStr(s,s.club)+3;let p=(m.kid?.56+(statVal(s,o[2])-lvl)/22+(s.mgr-50)/500:.47+(statVal(s,o[2])-lvl)/60)-o[3]+(has(s,'clutch')?.1:0)+(has(s,'gener')?.05:0)-(has(s,'haunted')?.08:0)+(s.own.includes('psych')?.05:0)+(s.mor-55)/400+(s.fit-60)/500;return m.kid?clamp(p,.12,.9):clamp(p,.12,.78)}
+function momOdds(s,o,m){const lvl=m.kid?kexp(s.age)+3+(m.k==='trial'?2:m.k==='review'?(lgInfo(s,s.lg[s.club]).tier===1?2:-2):0):m.nat?82:clubStr(s,s.club)+3;let p=(m.kid?0:-.05)+(m.kid?.56+(statVal(s,o[2])-lvl)/22+(s.mgr-50)/500:.47+(statVal(s,o[2])-lvl)/60)-o[3]+(has(s,'clutch')?.1:0)+(has(s,'gener')?.05:0)-(has(s,'haunted')?.08:0)+(s.own.includes('psych')?.05:0)+(s.mor-55)/400+(s.fit-60)/500;return m.kid?clamp(p,.12,.9):clamp(p,.12,.78)}
 function playMoment(s,i){
  const v=s.view,o=momSet(v)[1][i],ok=R()<momOdds(s,o,v.m),gl=o[4],n=v.m.nat;
  const fx=v.m.kid?(ok?{mor:12,mgr:5}:{mor:-10}):ok?{fan:4+gl*3,fame:3+gl*3+(n?5:0),mor:12,mgr:6,...(PASSN.includes(o[0])?{as:1}:gl>0&&v.g!=='K'&&!(v.g==='D')?{g:1}:{}),...((s.wins=(s.wins||0)+1)===4?{tr:'clutch'}:{})}:{fan:-3-gl*2,fame:gl,mor:-14,mgr:-3,...((s.miss=(s.miss||0)+1)===4&&!has(s,'clutch')?{tr:'haunted'}:{})};
@@ -130,7 +130,7 @@ function settle(s,m,ok){
 function win(s,n,l){s.troph.push({n,y:s.year+1,c:s.club});s.legacy+=l;s.done.push(n)}
 function finish(s){
  const L=leagueOf(s),P=POS[s.pos],sh=s.share,avg=inLg(s,L.id).reduce((a,i,_,x)=>a+s.st[i]/x.length,0);
- let apps=Math.round(clamp(sh+rnd(-.05,.05),0,1)*(s.n-1)*2+sh*.8*(s.cup+1+(s.eur?8+s.eur.r:0)));if(s.inj<.85)apps=Math.max(apps,ri(3,6));
+ let apps=Math.round(clamp(sh+rnd(-.05,.05),0,1)*(s.n-1)*2+sh*.8*(s.cup+1+(s.eur?8+s.eur.r:0)));const yth=(s.sq0??9)<=1&&!s.kick;if(yth)apps=s.sq0?Math.min(apps,ri(0,2)):0;else if(s.inj<.85)apps=Math.max(apps,ri(2,6));
  const q=clamp(1+(s.ovr-avg)/18,.3,1.75)*(s.age<18?.8:1),tm=clamp(1+(s.eff-avg)/32,.75,1.35);
  let g=P.g*q*tm*(has(s,'greedy')?1.2:1)*(has(s,'selfless')?.88:1)*(s.fl.deep?.6:1)*(1+abOf(s,'S')*.014+abOf(s,'P')*.005),a=P.a*q*tm*(1+abOf(s,'A')*.014+abOf(s,'D')*.007)*(has(s,'selfless')?1.3:1)*(has(s,'greedy')?.75:1);
  g=Math.max(0,Math.round(apps*g*rnd(.78,1.22)+(has(s,'setp')&&s.pos!=='GK'?sh*rnd(1,4):0)))+(apps?s.bonusG:0);a=Math.max(0,Math.round(apps*a*rnd(.75,1.25)))+(apps?s.bonusA||0:0);
@@ -165,9 +165,9 @@ function finish(s){
  s.tG+=g;s.tA+=a;s.tM+=apps;s.cs+=cs;const cl=s.clubs[s.clubs.length-1];cl.g+=g;cl.a+=a;cl.m+=apps;
  // international
  const nst=NATIONS[s.nat][0];let caps=0,called=0;
- if(!s.fl.natquit&&s.ovr>=nst-4.5+(s.fl.natcold?4:0)-(s.fl.natwarm?3:0)&&apps>8){called=1;caps=ri(4,9);if(!s.caps)s.log.push({a:s.age,t:`First cap for ${s.nat}`,c:'',big:1});s.caps+=caps;s.ig+=Math.round(caps*P.g*rnd(.4,1.2));s.fame=clamp(s.fame+2,0,100)}
+ if(!s.fl.natquit&&s.ovr>=natNeed(s)&&apps>8){called=1;caps=ri(4,9);if(!s.caps)s.log.push({a:s.age,t:`First cap for ${s.nat}`,c:'',big:1});s.caps+=caps;s.ig+=Math.round(caps*P.g*rnd(.4,1.2));s.fame=clamp(s.fame+2,0,100)}
  s.called=called;
- growPot(s,apps,rat,sh,aw.length,s.done.length);if(apps)grow(s,Math.max(sh,apps/50));else{if(s.age>=30)grow(s,0);for(const k of['tec','phy','men'])s[k]=Math.min(s[k],s.pre[k]);sync(s)}const kg0=kgOf(s),ht0=htAt(s,s.age);bodyYear(s,sh);
+ growPot(s,apps,rat,sh,aw.length,s.done.length);if(apps||yth&&s.inj<.85)grow(s,Math.max(sh,apps/50,yth?.12:0));else{if(s.age>=30)grow(s,0);for(const k of['tec','phy','men'])s[k]=Math.min(s[k],s.pre[k]);sync(s)}const kg0=kgOf(s),ht0=htAt(s,s.age);bodyYear(s,sh);
  s.legacy+=(L.tier===1?(top5?1:.6):.25)*Math.max(0,(rat-6.3))*6*sh+caps*.5+(has(s,'mentor')?2:0)+(has(s,'honest')?1:0);
  s.last={job:inc.job,ht0,ht1:htAt(s,s.age+1),kg0,cards:Math.round(apps*({DEF:.17,MID:.16,GK:.04,ST:.09,WNG:.09}[s.pos])*(has(s,'hothead')?1.7:1)*rnd(.6,1.4)),reds:R()<(has(s,'hothead')?.5:.07)&&apps>8?1:0,row:tableRow(s),pre:s.pre,dn:L.down,upn:L.up,tier:L.tier,slots:L.slots||0,club:s.club,lg:L.n,pos:s.pos0,n:s.n,apps,g,a,cs,rat,aw,tr:[...s.done],up,down,cup:s.cup,cupN:NATCUP[L.c],eur:s.eur&&{n:s.eur.n,r:s.eur.r},o0:b.ovr,o1:s.ovr,pay,caps,wprize,share:sh,loan:!!s.loan,y:s.year,age:s.age};
  s.vp=Math.max(s.vp||0,valueOf(s));s.hist.push({y:s.year,age:s.age,c:s.club,l:L.id,m:apps,g,a,r:+rat.toFixed(1),o:Math.round(s.ovr),p:s.pos0,t:[...s.done],cs});
@@ -216,13 +216,13 @@ function summer(s){
 function renewOffer(s){const want=s.ovr>=clubStr(s,s.club)-6||s.fan>78&&s.ovr>=clubStr(s,s.club)-11||s.age<=20&&!(s.fl.shown===s.season)&&s.pot>=clubStr(s,s.club)-5;if(!want||s.mgr<18)return null;const w=wageFor(s,s.club)*(s.fl.trust?1.12:1);return{c:s.club,w:Math.max(w,s.years>0?s.wage:0),y:s.age>=33?1:s.age>=31?2:ri(3,4),role:roleAt(s,s.club)}}
 function makeLoans(s){const c=s.lg.map((l,i)=>i).filter(i=>i!==s.club&&s.lg[i]!=='L0'&&(lgInfo(s,s.lg[i]).c===leagueOf(s).c||R()<.15)).map(i=>[Math.abs(s.st[i]-s.ovr+1)+R()*4,i]).sort((a,b)=>a[0]-b[0]).slice(0,1).map(x=>x[1]);return c.map(i=>({c:i,role:roleAt(s,i)}))}
 function makeOffers(s){
- const form=s.last?(s.last.rat||6)-6.8:0,val=s.ovr+(s.age<=22?Math.min(6,(s.pot-s.ovr)*.22):0)+s.fame/45+form*1.5+(s.fl.scout>=s.season-1?4:0)-(has(s,'shady')?5:0)-(s.age>32?(s.age-32):0);
+ const form=s.last?(s.last.rat||6)-6.8:0,val=s.ovr-1.5+(s.age<=22?Math.min(6,(s.pot-s.ovr)*.22):0)+s.fame/45+form*1.5+(s.fl.scout>=s.season-1?4:0)-(has(s,'shady')?5:0)-(gulf(s)?4:0)-(s.age>32?(s.age-32):0);
  let n=ri(1,2)+(s.fl.ag_shark?1:0)+(s.fame>45?1:0)+(s.fl.tapped===s.season?1:0)+(s.years<=0?1:0);if(form>.4)n++;if(form<-.5)n--;if(s.last&&s.last.apps<5)n=Math.min(n,1);n=clamp(n,s.years<=0?2:0,4);if(has(s,'wonder')&&(s.age>=18||s.years<=0)){const d=deluxe(s,3);return d}if(s.fl.clause){n=Math.min(4,n+1)}
- const c=s.lg.map((l,i)=>i).filter(i=>i!==s.club&&s.lg[i]!=='L0'&&(s.age>=18||lgInfo(s,s.lg[i]).c===s.home)&&s.st[i]<=val+(s.fl.clause?4:1.5)&&s.st[i]>=s.ovr-9);
+ const c=s.lg.map((l,i)=>i).filter(i=>i!==s.club&&s.lg[i]!=='L0'&&(s.age>=18||lgInfo(s,s.lg[i]).c===s.home)&&s.st[i]<=val+(s.fl.clause?4:1.5)&&(s.st[i]>=s.ovr-9||s.lg[i]==='A1'&&s.age>=23&&s.st[i]>=s.ovr-22));
  const out=[];const add=f=>{const a=c.filter(i=>!out.includes(i)&&f(i));if(a.length)out.push(pick(a))};
  const home=leagueOf(s).c,young=s.age<=23,bench=young&&shareAt(s,s.club)<.45;if(bench)n=Math.max(n,2);
  const want=[...(bench?[i=>shareAt(s,i,50)>.55&&lgInfo(s,s.lg[i]).c===home,i=>shareAt(s,i,50)>.5]:[]),i=>s.st[i]>=val-3,i=>s.st[i]>=val-6&&lgInfo(s,s.lg[i]).c===home,i=>lgInfo(s,s.lg[i]).c!==home&&s.st[i]>=val-5,i=>s.st[i]<val-3];
- if(s.age>=27&&s.fame>30&&R()<.6)want.unshift(i=>['A1','U1'].includes(s.lg[i]));
+ if(s.age>=23&&s.ovr>=74&&R()<(s.age>=30?.6:s.age>=27?.4:.18))want.unshift(i=>s.lg[i]==='A1');else if(s.age>=30&&s.fame>30&&R()<.4)want.unshift(i=>s.lg[i]==='U1');
  for(const f of want)if(out.length<n)add(f);
  const r=out.map(i=>youngPerk(s,mkOffer(s,i)));
  if(s.age>=30||s.years<=0&&!r.length||s.fl.savedboy&&s.age>28)if(!r.some(o=>o.c===s.boy)&&(s.club!==s.boy||s.years<=0))r.push({...mkOffer(s,s.boy,1),w:Math.max(200,Math.round(wageFor(s,s.boy)*.3))});
