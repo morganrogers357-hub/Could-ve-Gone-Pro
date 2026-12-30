@@ -45,7 +45,7 @@ function playKid(s){if(!s.ky)s.ky={tec:s.tec,phy:s.phy,men:s.men,pot:s.pot,ab:{.
 const play=s=>s.view.kid||s.view.start?playKid(s):playPro(s);
 function kGo(s){if(s.age<16)return kNext(s);kFinish(s);const v=s.view;s.view={...v,k:'home',ev:[],pick:{}}}
 // older saves were stopped at screens that no longer exist
-function upgrade(s){if(s&&s.focus==='fame')s.focus='tec';if(s)s.pot=clamp(s.pot,75,99);if(!s||['home','run','sum','ksum','retire','end'].includes(s.view.k))return;s.focus=s.focus||'tec';const v=s.view;
+function upgrade(s){if(s&&s.focus==='fame')s.focus='tec';if(s)s.pot=clamp(s.pot,75,99);if(!s||['home','run','sum','ksum','retire','end','scene'].includes(s.view.k))return;s.focus=s.focus||'tec';const v=s.view;
  if(v.k==='kstart'){s.view={k:'home',start:1,kid:1,o:v.o,ev:fix(s,drawKid(s,1)),pick:{}};return}if(s.kid)return kNext(s);
  if(v.first||!s.hist.length){s.season=0;s.view={k:'home',first:1,wonder:v.wonder,offers:v.offers||[s.boy,...inLg(s,bottomTier(s.home)).slice(0,2)].map(i=>mkOffer(s,i,2)),ev:[],pick:{}};return}
  s.season=s.hist.length;proHome(s)}
