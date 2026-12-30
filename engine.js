@@ -160,7 +160,7 @@ function finish(s){
  s.fit=clamp(s.fit-10-sh*18+(s.age<24?22:s.age<30?18:13)+(s.own.includes('chef')?8:0)+(s.own.includes('nutri')?4:0)-(has(s,'party')?6:0)-(has(s,'tank')?2:0)+(has(s,'pro')?3:0)+(65-s.fit)*.12,8,100);
  // money
  const inc=income(s);let pay=inc.net+(has(s,'icon')?1.5e6*(s.fame/60):0)+s.fame*s.fame*25*(L.tier===1?1:.3);
- if(s.own.includes('prop'))pay+=3e6*.07;if(s.own.includes('rest')){const z=R();if(z<.12){s.own=s.own.filter(x=>x!=='rest');s.note='Your restaurant chain has gone bust.'}else pay+=z*6e5}
+ if(s.own.includes('prop'))pay+=4e6*.07;if(s.own.includes('rest')){const z=R();if(z<.12){s.own=s.own.filter(x=>x!=='rest');s.note='Your restaurant chain has gone bust.'}else pay+=z*6e5}
  pay=Math.round(pay);s.money+=pay;
  s.tG+=g;s.tA+=a;s.tM+=apps;s.cs+=cs;const cl=s.clubs[s.clubs.length-1];cl.g+=g;cl.a+=a;cl.m+=apps;
  // international
