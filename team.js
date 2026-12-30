@@ -36,7 +36,7 @@ const summerT=summer;summer=function(s){const c=s.club,b=s.last?.sq&&s.last.sq.c
 // what overall would get you to the next squad?
 function nextSq(s){const now=lvNow(s);if(now>=5)return null;const o=s.ovr;let r=null;for(let k=Math.ceil(o+.01);k<=94;k++){s.ovr=k;const l=lvAt(s,s.club,s.mgr);if(l>now){r={l,o:k};break}}s.ovr=o;return r}
 // ---------- harder: slower growth, fewer favours, and clubs that let you go
-const growAmt1=growAmt;growAmt=function(s,c,sh){return growAmt1(s,c,sh)*(has(s,'wonder')?.82:.63)*(gulf(s,c)?.8:1)};
+const growAmt1=growAmt;growAmt=function(s,c,sh){return growAmt1(s,c,sh)*(has(s,'wonder')?.95:(s.mor>58&&s.fit>50?.84:.64))*(gulf(s,c)?.8:1)};
 const agent0=agentCall;agentCall=function(s){if(s.age<=18&&lvNow(s)<=1)return;agent0(s)};
 const renew0=renewOffer;renewOffer=function(s){const r=renew0(s);if(!r||clubLg(s,s.club)==='L0')return r;const gap=clubStr(s,s.club)-s.ovr,ok={17:27,18:23,19:20,20:16,21:12,22:9,23:7}[s.age];return ok&&gap>ok&&!has(s,'wonder')&&!(s.mgr>72&&gap<ok+3)?null:r};
 const pHome0=proHome;proHome=function(s){pHome0(s);if(s.years<=0&&!s.view.renew&&s.last&&!s.loan&&s.club!==s.boy){const n=clubName(s,s.club);s.note=`${n} have let you go. You need a new club.`;s.mor=clamp(s.mor-12,5,100);if(s.age<=23){s.log.push({a:s.age,t:`Released by ${n}`,c:'',big:1});if(!s.relBy)s.relBy=n,s.relA=s.age}}};
