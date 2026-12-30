@@ -1,0 +1,30 @@
+{
+ "name": "Could’ve Gone Pro",
+ "short_name": "Gone Pro",
+ "description": "From Sunday league to the World Finals. One life in football. Your decisions.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#5c1228",
+ "theme_color": "#5c1228",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
