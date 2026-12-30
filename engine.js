@@ -1,6 +1,6 @@
 // Game state lives in one plain object, S. Screens are described by S.view, so a saved career resumes exactly where it stopped.
 let S=null;
-const R=Math.random,rnd=(a,b)=>a+R()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(R()*a.length)],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+let RNG=Math.random;const R=()=>RNG(),rnd=(a,b)=>a+R()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(R()*a.length)],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const gauss=()=>(R()+R()+R()+R()-2)*1.73;
 const LEN=CLUBS.length;
 function clubDef(s,i){return i===LEN?{n:s.boyName,lg:'L0',c1:s.kit[0],c2:s.kit[1],p:s.kit[2]}:CLUBS[i]}
@@ -267,4 +267,9 @@ const followers=s=>Math.round(Math.pow(s.fame,4)*.55+s.fame*420+214);
 
 // what the regulars say about you once it is all over
 function pubLine(s){const v=verdict(s)[0],q={'The one who threw it away':'Best feet this town ever had. Shame about the rest of him.','The greatest of all time':'I played Sunday league with him. Ask anyone.','One-club legend':'Could have gone anywhere, him. Stayed for us.','All-time great':'I said it when he was eight. Nobody listened.','World-class':'I marked him once. Had him in my pocket. For a bit.','A proper star':'I have got a photo with him somewhere. Hang on.','What might have been':'Could’ve gone pro? He could’ve been the best in the world.','Respected professional':'Proper pro. Always got his round in.','Lower-league stalwart':'Never paid for a pint in here. Never will.','Cult hero':'You had to be there. I was there.'};
- return s.relBy&&s.legacy>400&&s.why!=='banned'?`${s.relBy} let him go. Imagine being that bloke.`:q[v]||'Could’ve gone pro, him. Oh wait.'}
+ const out=s.relBy&&s.legacy>400&&s.why!=='banned'?`${s.relBy} let him go. Imagine being that bloke.`:q[v]||'Could’ve gone pro, him. Oh wait.';return her(s,s.over?out:soFar(s))}
+// she and her, when that is who is playing
+const her=(s,t)=>s.look?.f?t.replace(/\bhim\b/g,'her').replace(/\bhis\b/g,'her').replace(/\bhe\b/g,'she').replace(/\bHe\b/g,'She').replace(/\bbloke\b/g,'bloke'):t;
+const nameOf=s=>s.name.trim().split(/\s+/)[0];
+function soFar(s){const l=s.last;if(s.kid)return s.ovr>kexp(s.age)+2?`${nameOf(s)}. Remember the name. I found him.`:'Loves it, he does. That is what matters at that age.';if(s.caps)return`Plays for ${s.nat}, you know. I knew him when he was six.`;if(l&&l.g>=15)return`${l.g} goals. Cannot stop scoring, him.`;if(s.fl.wonder||has(s,'wonder'))return'Best kid I have ever seen. And I have seen them all.';if(l&&l.share<.2)return'Good player. Needs a loan, him.';if(s.age>32)return'Still going! His knees must be dust.';return'Keep an eye on that one. I am telling you.'}
+const cardT=s=>s.over?verdict(s)[0]:s.kid?`Under-${s.age+1}s star`:['Coming through','Coming through','Knocking on the door','In the squad','Getting games','First on the team sheet','The star player'][lvNow(s)];

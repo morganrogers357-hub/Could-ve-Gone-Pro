@@ -9,7 +9,7 @@ function drawPro(s,n){const out=[];
  return out}
 function drawKid(s,n){const out=[];while(out.length<n){const el=KEV.filter(e=>e.id!=='k_first'&&s.age>=e.a[0]&&s.age<=e.a[1]&&!s.seen[e.id]&&(!e.p||e.p===s.path)&&(!e.not||!e.not.includes(s.pos))&&(!e.when||e.when(s)));if(!el.length)break;let e=el.find(x=>x.w>=99);if(!e){let t=el.reduce((a,b)=>a+b.w,0)*R();e=el.find(x=>(t-=x.w)<0)||el[0]}s.seen[e.id]=.5;out.push({k:'ev',id:e.id})}return out}
 const fix=(s,ev)=>{for(const v of ev)shown(s,v,getEvent(s,v).o);return ev};
-function proHome(s){s.view={k:'home',offers:makeOffers(s),loans:s.age<=23&&shareAt(s,s.club)<.42&&s.years>0?makeLoans(s):[],renew:renewOffer(s),ev:fix(s,[...drawDev(s),...drawPro(s,1)]),pick:{}};if(s.years>0)s.view.pick.club='stay';else if(s.view.renew)s.view.pick.club='renew';if(s.agentMad){s.note=(s.note?s.note+' ':'')+agentLine(s);s.agentMad=0}}
+function proHome(s){s.view={k:'home',offers:makeOffers(s),loans:s.age<=23&&shareAt(s,s.club)<.42&&s.years>0?makeLoans(s):[],renew:renewOffer(s),ev:fix(s,s.season%3===0||s.age===17?[...drawDev(s),...drawPro(s,1)]:drawPro(s,2)),pick:{}};if(s.years>0)s.view.pick.club='stay';else if(s.view.renew)s.view.pick.club='renew';if(s.agentMad){s.note=(s.note?s.note+' ':'')+agentLine(s);s.agentMad=0}}
 function kNext(s){const off=kidOffers(s);s.view={k:'home',kid:1,ko:off,ev:fix(s,[...drawDev(s),...drawKid(s,1)]),pick:off.length?{club:'stay'}:{}}}
 const need=s=>{const v=s.view,p=v.pick;let n=v.ev.filter((_,i)=>p['e'+i]==null).length;if((v.first||v.start||(!v.kid&&s.years<=0))&&p.club==null)n++;return n};
 // ---------- everything that happens without you having to press anything
@@ -33,15 +33,17 @@ function playPro(s){const v=s.view,p=v.pick;s.feed=[];s.season++;s.inj=0;s.bonus
  if(s.note)news(s,s.note,k!=='raise'||s.won,'');s.note='';
  setFocus(s,s.focus||'tec');
  if(R()<injRisk(s)){let t=INJ.reduce((a,b)=>a+b[2],0)*R();const ij=INJ.find(b=>(t-=b[2])<0)||INJ[0],w=Math.max(2,Math.round(ij[1]*rnd(.75,1.3)));s.inj=clamp(s.inj+w/42,0,1);s.fit=clamp(s.fit+6,0,100);if(w>30){s.phy-=3;s.mor=clamp(s.mor-12,0,100);sync(s);s.log.push({a:s.age,t:ij[0],c:`Out for ${w} weeks`,big:1})}news(s,`${ij[0]}. Out for ${w} weeks.`,false)}
- s.kick=0;agentCall(s);simSeason(s);const l=s.last;if(s.app&&l.apps){const m=Math.round(s.app*l.apps*.6);s.money+=m;l.pay+=m}
+ s.kick=0;agentCall(s);simSeason(s);if(s.view.k==='hold')return holdRun(s);proEnd(s)}
+function proEnd(s){const l=s.last;let nf=null;if(s.app&&l.apps){const m=Math.round(s.app*l.apps*.6);s.money+=m;l.pay+=m}
  if(l.up)news(s,`${clubName(s,l.club)} are promoted.`,true,'May');if(l.down)news(s,`${clubName(s,l.club)} are relegated.`,false,'May');if(l.caps&&s.caps===l.caps)news(s,`You win your first cap for ${s.nat}.`,true);
- if(s.natRun){const n=s.natRun;playNat(s);if(s.view.k==='mom')autoMoment(s);else news(s,s.view.r,s.view.ok,'June');l.nat=n.cup}
- s.view={k:'run',mo:l.apps||!l.yg?months(s,l.apps,l.g,l.a,l.pos,l.n):months(s,l.yg.m,l.yg.g,l.yg.a,l.pos,l.n),next:{k:'sum'},c:l.club}}
+ if(s.natRun){const n=s.natRun;playNat(s);if(s.view.k==='mom')nf=bigView(s,s.view.m,'nat');else news(s,s.view.r,s.view.ok,'June');l.nat=n.cup}
+ l.hl=high(s);if(s.played){s.played=0;s.view=nf||{k:'sum'};return}
+ s.view={k:'run',mo:l.apps||!l.yg?months(s,l.apps,l.g,l.a,l.pos,l.n):months(s,l.yg.m,l.yg.g,l.yg.a,l.pos,l.n),next:nf||{k:'sum'},c:l.club}}
 function raise(s,v){s.won=R()<raiseP(s);if(s.won){s.wage=Math.round(Math.max(v.renew.w,s.wage)*1.45);s.years=v.renew.y;s.mgr-=3;s.note='They blinked. You are now one of the best-paid players at the club.'}else{s.mgr=clamp(s.mgr-14,0,100);s.fan=clamp(s.fan-12,0,100);if(s.years<=0){s.years=1;s.wage=Math.round(v.renew.w*.85)}s.note='Your wage demands leaked. The fans did not enjoy reading them.'}}
 function playKid(s){if(!s.ky)s.ky={tec:s.tec,phy:s.phy,men:s.men,pot:s.pot,ab:{...s.ab}};const v=s.view,p=v.pick;s.feed=[];s.bonusG=0;
  if(v.start){const o=v.o[+p.club.split(':')[1]];kJoin(s,o.p,o.c);s.log.push({a:6,t:o.p==='acad'?`Joined the ${o.t} at six`:`Started out at ${s.boyName}`,c:o.tag,big:1})}
- v.ev.forEach((e,i)=>resolve(s,e,p['e'+i]));if(v.ko?.length&&String(p.club).startsWith('ko:'))kidMove(s,v.ko[+p.club.split(':')[1]]);else if(v.ko?.length)s.mgr=clamp(s.mgr+6,0,100);const c=s.club;s.view={};kMile(s);if(s.view.k==='mom'){autoMoment(s);kYear(s)}
- const r=s.view;if(r.won)news(s,'The national news is calling you a wonderkid.',true,'May');s.inj=0;s.view={k:'run',mo:months(s,r.gp,r.g,r.as,0,0,1),next:r,c}}
+ v.ev.forEach((e,i)=>resolve(s,e,p['e'+i]));if(v.ko?.length&&String(p.club).startsWith('ko:'))kidMove(s,v.ko[+p.club.split(':')[1]]);else if(v.ko?.length)s.mgr=clamp(s.mgr+6,0,100);const c=s.club;s.view={};kMile(s);let kf=null;if(s.view.k==='mom'){if(s.view.m.k==='kcup'){const m=s.view.m;kYear(s);const b=s.view;kf=bigView(s,m,'kcup');s.view=b}else{autoMoment(s);kYear(s)}}
+ const r=s.view;if(r.won)news(s,'The national news is calling you a wonderkid.',true,'May');s.inj=0;s.view={k:'run',mo:months(s,r.gp,r.g,r.as,0,0,1),next:(r.hl=high(s),kf?{...kf,back:r}:r),c}}
 const play=s=>s.view.kid||s.view.start?playKid(s):playPro(s);
 function kGo(s){if(s.age<16)return kNext(s);kFinish(s);const v=s.view;s.view={...v,k:'home',ev:[],pick:{}}}
 // older saves were stopped at screens that no longer exist
