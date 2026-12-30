@@ -1,14 +1,14 @@
 // Reasons to move. Every club shows the games you should get and how much you should improve there.
 const seasonGames=(s,c)=>(inLg(s,s.lg[c]).length-1)*2;
-const youngShare=(s,o)=>{const x=shareAt(s,o.c,o.c===s.club?s.mgr:50),cap=s.age<=16?.55:s.age===17?.75:.93;return o.yp==='mins'||o.perk==='first'?Math.min(cap,x+.18):x};
-function outlook(s,o){const sh=youngShare(s,o),g=Math.round(sh*seasonGames(s,o.c)),r=s.age<30?growAmt(s,o.c,sh):0,out=[];const yl=s.age<=21&&o.yp!=='mins'&&o.perk!=='first'?(o.c===s.club&&!s.view?.first?lvNow(s):lvAt(s,o.c)):9;out.push(yl<=1?['mid',`${yl?'Under-21s':'Under-18s'} football`]:[sh>.6?'up':sh>.3?'mid':'dn',g<7?'Only a few games':`About ${g} games`]);
+const youngShare=(s,o)=>{const x=shareAt(s,o.c,o.c===s.club?s.mgr:50),cap=s.age<=16?.55:s.age===17?.75:.93;return o.yp==='mins'||o.yp==='hot'||o.perk==='first'?Math.min(cap,x+.22):x};
+function outlook(s,o){const sh=youngShare(s,o),g=Math.round(sh*seasonGames(s,o.c)),r=s.age<30?growAmt(s,o.c,sh):0,out=[];const yl=s.age<=21&&o.yp!=='mins'&&o.yp!=='hot'&&o.perk!=='first'?(o.c===s.club&&!s.view?.first?lvNow(s):lvAt(s,o.c)):9;out.push(yl<=1?['mid',`${yl?'Under-21s':'Under-18s'} football`]:[sh>.6?'up':sh>.3?'mid':'dn',g<7?'Only a few games':`About ${g} games`]);
  if(s.age<30)out.push([r>=2.5?'up':r>=1.2?'mid':'dn',r<.5?'Little growth':`+${r<1?1:Math.round(r)} overall`]);return out}
 const YPK={mins:'Guaranteed starts this season',dev:'Their best coach, just for your',step:'Bigger clubs can buy you cheaply next summer',host:'A flat, a host family and a car to training',nat:'Your national coach watches them every week',app:'A bonus every time you play'};
-const ypText=(s,o)=>o.yp==='dev'?`${YPK.dev} ${attrs(s)[SI[o.yk]][0]} (+${atVal(s,o.yk,3)})`:o.yp==='app'?`${money(o.ya)} every time you play`:YPK[o.yp];
+const ypText=(s,o)=>o.yp==='dev'?`${YPK.dev} ${attrs(s)[SI[o.yk]][0]} (+${atVal(s,o.yk,3)})`:o.yp==='app'?`${money(o.ya)} every time you play`:o.yp==='hot'?hotText(s):YPK[o.yp];
 function youngPerk(s,o){if(s.age>23||R()>.85)return o;const step=clubStr(s,o.c)>clubStr(s,s.club)+3,sh=shareAt(s,o.c,50),k=[];if(sh<.8)k.push('mins','mins');k.push('dev','dev','app');if(!step)k.push('step');if(lgInfo(s,s.lg[o.c]).c!==s.home)k.push('host');if(!s.caps&&s.ovr>NATIONS[s.nat][0]-14)k.push('nat');
  o.yp=pick(k);if(o.yp==='dev')o.yk=pick([...'PSADFH']);if(o.yp==='app')o.ya=+(o.w*rnd(.5,1.2)).toPrecision(2);return o}
 const takePerk0=takePerk;
-takePerk=function(s,o){takePerk0(s,o);s.app=0;if(!o.yp)return;if(o.yp==='mins')s.mins={c:o.c,y:s.season};if(o.yp==='dev')applyAt(s,{[o.yk]:3});if(o.yp==='step')s.fl.scout=s.season+1;if(o.yp==='host')s.mor=clamp(s.mor+14,0,100);if(o.yp==='nat')s.fl.natwarm=s.season;if(o.yp==='app')s.app=o.ya;
+takePerk=function(s,o){takePerk0(s,o);s.app=0;if(!o.yp)return;if(o.yp==='mins'||o.yp==='hot')s.mins={c:o.c,y:s.season};if(o.yp==='dev')applyAt(s,{[o.yk]:3});if(o.yp==='step')s.fl.scout=s.season+1;if(o.yp==='host')s.mor=clamp(s.mor+14,0,100);if(o.yp==='nat')s.fl.natwarm=s.season;if(o.yp==='app')s.app=o.ya;
  s.log.push({a:s.age,t:`${clubName(s,o.c)} promised you`,c:ypText(s,o),big:0})};
 // Your agent steps in when you are not playing
 const agentName=s=>s.fl.ag_shark?'Your super-agent':s.fl.ag_pro?'Your agent, the old pro,':s.fl.ag_fam?'Your family agent':s.fl.ag_self?'You ring the manager yourself. He':s.age<17?'Your dad':'Your agent';
