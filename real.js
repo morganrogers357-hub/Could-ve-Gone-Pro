@@ -43,7 +43,7 @@ const REAL=[
  {t:'Stay and play for nothing for a month',h:'Hard to forget, for them',fx:{wk:-4,fan:18,men:2,mor:-4,tr:'loyal'},r:'You survive on the final day. A man you have never met cries on your shoulder.'},
  {t:'Ask the administrator to sell you',h:'It also helps pay the staff',fx:{fl:'tapped',fan:-4},r:'Your fee covers wages until spring. It is complicated.'}]},
 {id:'r_loanmgr',a:[17,24],w:22,when:s=>!!s.loan,t:'Three games into the loan',x:'The manager who asked for you has been sacked. The new one likes experience, and you are not it.',o:[
- {t:'Win him over in training',h:'Nobody owes you minutes',odds:s=>.42+s.men/300,win:{r:'You are his first name on the sheet by December.',fx:{mgr:18,mor:9,men:2}},lose:{r:'You carry the water on a Tuesday night, in January, in the sleet.',fx:{mgr:-10,mor:-10,men:2}}},
+ {t:'Win him over in training',h:'Nobody owes you minutes',odds:s=>.42+s.men/300,win:{r:'You are his first name on the sheet by December.',fx:{mgr:18,mor:9,men:2}},lose:{r:'You carry the water in Barrow, in January, in the sleet.',fx:{mgr:-10,mor:-10,men:2}}},
  {t:'Ask your parent club to intervene',h:'Politics',fx:{mgr:-5,men:-1,mor:3},r:'A phone call is made. You play, and everybody knows why.'}]},
 {id:'r_crowd',a:[17,34],w:7,rep:1,when:s=>s.fit>45,t:'Three games in seven days',x:'Saturday, Tuesday, Saturday. The sports scientist says your numbers are in the red. The manager says he needs you.',o:[
  {t:'Play all three',h:'Trust now, risk later',odds:s=>s.fit/115,win:{r:'You get through it, somehow. The manager calls you a warrior.',fx:{mgr:12,fit:-14}},lose:{r:'Minute 71 of the third game. You feel it go behind your knee.',fx:{inj:.12,fit:-10,mor:-6,mgr:4}}},
@@ -108,7 +108,7 @@ const REALK=[
  {t:'Let your coach check him out',h:'Ask a grown-up who knows',fx:{men:2,mgr:6},r:'He is not a scout. Your coach has a word with him.'},
  {t:'Beg your parents to pay',h:'What if it is real?',fx:{mor:-10,men:2},r:'It is a field with forty other kids and no scouts. You learn something, anyway.'}]},
 {id:'k_ringer',a:[10,15],w:7,p:'sun',t:'Eight players, no goalkeeper',x:'It is frosty, it is ten in the morning, and three people have not turned up. The referee is somebody\'s uncle.',o:[
- {t:'Play with eight',h:'Never give a walkover',fx:{phy:3,fan:9,mor:4,fit:-8},r:'You lose 4–2 and celebrate both goals like the World Finals.'},
+ {t:'Play with eight',h:'Never give a walkover',fx:{phy:3,fan:9,mor:4,fit:-8},r:'You lose 4–2 and celebrate both goals like the World Cup.'},
  {t:'Ring round until you have eleven',h:'Get organised',fx:{men:3,fan:6,mgr:5},r:'One arrives in pyjama bottoms. He is your best player.'}]},
 {id:'k_bio',a:[12,15],w:8,p:'acad',t:'Late to grow',x:'The academy measures everyone. You are eighteen months behind the biggest boys. They offer to let you train with younger ones your size.',o:[
  {t:'Say yes',h:'Hard on the pride, good for you',fx:{tec:3,pot:2,mor:-5},r:'You see the game clearly for the first time in a year.'},

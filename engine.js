@@ -126,7 +126,7 @@ function settle(s,m,ok){
  if(m.k==='title'){mv(ok?1:Math.max(2,s.pos0));return ok?`${c} are champions of the ${L.n}.`:'You finish second-best.'}
  if(m.k==='promo'){s.promo=ok;return ok?`${c} are going up.`:'Another year in this division.'}
  if(m.k==='surv'){const line=s.n-L.down;mv(ok?Math.min(s.pos0,line):Math.max(s.pos0,line+1));return ok?`${c} stay up.`:`${c} are relegated.`}
- if(m.k==='nat'){if(ok){win(s,m.cup,m.cup==='World Finals'?90:50);return`${s.nat} win the ${m.cup}.`}return`${s.nat} lose the final.`}}
+ if(m.k==='nat'){if(ok){win(s,m.cup,m.cup==='World Cup'?90:50);return`${s.nat} win the ${m.cup}.`}return`${s.nat} lose the final.`}}
 function win(s,n,l){s.troph.push({n,y:s.year+1,c:s.club});s.legacy+=l;s.done.push(n)}
 function finish(s){
  const L=leagueOf(s),P=POS[s.pos],sh=s.share,avg=inLg(s,L.id).reduce((a,i,_,x)=>a+s.st[i]/x.length,0);
@@ -145,7 +145,7 @@ function finish(s){
  if(s.pos!=='GK'&&a>=(L.id==='L0'?rnd(10,16):rnd(12,17)))aw.push(`${L.n} Playmaker Award`);
  if(s.pos==='GK'&&apps>28&&cs>=rnd(15,20))aw.push(`${L.n} Golden Glove`);
  if(s.age<=21&&apps>15&&rat>6.95&&L.tier===1&&!s.aw.some(x=>x.n.includes('Young'))&&R()<.6)aw.push(`${L.n} Young Player of the Season`);
- const wp=(s.ovr-82)*2.2+(rat-6.9)*14+(s.pos==='ST'||s.pos==='WNG'?Math.max(0,g-10)*.55:s.pos==='MID'?(g+a)*.4:cs*.45)+(s.done.includes('European Crown')?9:0)+(s.pos0===1?4:0)+(s.fame-50)*.05;
+ const wp=(s.ovr-82)*2.2+(rat-6.9)*14+(s.pos==='ST'||s.pos==='WNG'?Math.max(0,g-10)*.55:s.pos==='MID'?(g+a)*.4:cs*.45)+(s.done.includes('Champions League')?9:0)+(s.pos0===1?4:0)+(s.fame-50)*.05;
  // rival
  s.rival.o+=(s.rival.pot-s.rival.o)*(s.age<24?.15:s.age<29?.1:0)-(s.age>30?1.3:0);
  const rp=(s.rival.o-82)*2.2+rnd(8,22);let wprize='';
@@ -174,9 +174,9 @@ function finish(s){
  // next year's Europe
  s.euro=null;const nc=up||down;if(L.tier===1&&!down){if(s.pos0<=L.slots||s.eur&&s.eur.r===5)s.euro='A';else if(L.conf==='EU'&&(s.pos0<=L.slots+3||s.done.includes(NATCUP[L.c])))s.euro='B'}s.euroClub=s.club;
  moveWorld(s,L,up,down);
- const yr=s.year+1,cup=yr%4===2?'World Finals':yr%4===0?NATIONS[s.nat][2]:null;
+ const yr=s.year+1,cup=yr%4===2?'World Cup':yr%4===0?NATIONS[s.nat][2]:null;
  s.view={k:'sum'};
- if(cup&&called){let a=1,rd=0;const ef=nst+(s.ovr-nst)*.18;for(let r=1;r<=4&&a;r++){if(R()<winP(ef,(cup==='World Finals'?72:cup==='European Finals'?72:cup==='South American Finals'?72:66)+r*3.4))rd=r;else a=0}s.natRun={cup,r:rd,fin:a}}else s.natRun=null}
+ if(cup&&called){let a=1,rd=0;const ef=nst+(s.ovr-nst)*.18;for(let r=1;r<=4&&a;r++){if(R()<winP(ef,(cup==='World Cup'?72:cup==='Euros'?72:cup==='Copa América'?72:66)+r*3.4))rd=r;else a=0}s.natRun={cup,r:rd,fin:a}}else s.natRun=null}
 // how much a season at a club should improve you: minutes matter most when you are young, then coaching
 function growAmt(s,club,sh){const a=s.age,rt=a<19?.105:a<22?.135:a<25?.13:a<28?.085:a<30?.035:0,st=clubStr(s,club);let min=sh;if(a<=18&&st>=75)min=Math.max(min,.38);
  let m=(a<24?.3+.84*min:.38+.72*min)*(.84+clamp((st-45)/45,0,1)*.36)*(.85+s.mor/330)*(has(s,'pro')?1.12:1)*(has(s,'wonder')&&a<21?(s.mor>62?1.45:s.mor>45?1.15:.7)*(has(s,'party')?.7:1)*(s.fit>45?1:.8):1)*(has(s,'party')?.92:1)*(s.own.includes('coach')?1.12:1)*(s.fl.ag_pro&&a<24?1.08:1);
